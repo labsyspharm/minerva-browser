@@ -1,5 +1,7 @@
 # minerva-browser
 
+[Record a story as MP4 or WebM](RECORDING.md) with optional tab audio.
+
 ## Minerva Repository Structure
 
 ### Minerva Story

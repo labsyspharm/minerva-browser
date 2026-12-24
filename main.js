@@ -4,6 +4,7 @@ import { nTex, toTileTarget, getGetTileUrl } from "./channel"
 import { getAjaxHeaders } from "./state"
 import { HashState } from "./state"
 import { Render } from './render'
+import { initRecording } from './recording'
 import { RenderOSD } from './osd'
 import * as d3 from "d3"
 
@@ -2148,6 +2149,32 @@ a.minerva-root .badge-dark:focus, a.minerva-root .badge-dark.focus { outline: 0;
   width: 100%;
 }
 
+.minerva-root .minerva-record::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ff5757;
+  border: 2px solid white;
+}
+.minerva-root .minerva-record-panel {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(340px, 92vw);
+  background: #141414;
+  color: white;
+  border: 1px solid #888;
+  border-radius: 6px;
+  pointer-events: auto;
+}
+.minerva-root .minerva-record-panel time {
+  font-variant-numeric: tabular-nums;
+  margin-right: .5rem;
+}
 .minerva-root .minerva-toggle-sidebar {
   color: #eee;
 }
@@ -2921,8 +2948,20 @@ const exhibitHTML = `
                         <a class="btn minerva-duplicate-view">
                             <span class=""><i class="fas fa-clone"></i></span>
                         </a>
+                        <button type="button" class="btn text-light minerva-record"
+                                title="Record video" aria-label="Record video"></button>
                     </div>
                 </div>
+            </div>
+        </div>
+        <div class="minerva-record-panel p-2 small" role="group" aria-label="Record video" hidden>
+            <div role="status" class="mb-1"></div>
+            <label><input type="checkbox"> Include tab audio if shared</label>
+            <div>
+                <time hidden></time>
+                <button type="button" class="btn btn-sm btn-danger minerva-record-action"></button>
+                <a class="btn btn-sm btn-primary" hidden></a>
+                <button type="button" class="btn btn-sm btn-outline-light minerva-record-close"></button>
             </div>
         </div>
     </div>
@@ -3420,6 +3459,7 @@ const build_page_with_exhibit = function(exhibit, options) {
   });
   const image = grid[0][0];
   hashstate.gl_state.setViewer(viewer);
+  initRecording(hashstate.el, viewer);
   // Define all required layers
   const gl_targets = [
     false, true 

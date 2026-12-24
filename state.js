@@ -1624,7 +1624,8 @@ HashState.prototype = {
         return;
       }
 
-      if (this.embedded) {
+      // A looping tour should not fill the browser history.
+      if (this.embedded || this.playing) {
         history.replaceState(this.design, document.title, url);
       }
       else {

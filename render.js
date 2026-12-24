@@ -3,6 +3,7 @@ import { index_name } from './state'
 import { index_regex } from './state'
 import { Clipboard } from './clipboard'
 import infovis from './infovis'
+import { initAutoplay } from './autoplay'
 
 // Round to one decimal place
 const round1 = function(n) {
@@ -368,20 +369,20 @@ Render.prototype = {
       window.onpopstate();
     });
 
-    // Right arrow increases waypoint by 1
-    $('.minerva-rightArrow').click(this, function(e) {
-      const HS = e.data.hashstate;
-      const last_w = HS.w == (HS.waypoints.length - 1);
-      if (last_w) {
-        HS.s = HS.s + 1;
+    // Manual and timed navigation use the same story boundary and URL logic.
+    const nextWaypoint = () => {
+      if (HS.w === HS.waypoints.length - 1) {
+        HS.s += 1;
         HS.w = 0;
       }
       else {
-        HS.w = HS.w + 1;
+        HS.w += 1;
       }
       HS.pushState();
       window.onpopstate();
-    });
+    };
+    $(HS.el).find('.minerva-rightArrow').click(nextWaypoint);
+    this.pauseAutoplay = initAutoplay(HS, this.osd.viewer, nextWaypoint);
 
     // Show table of contents
     $('.minerva-toc-button').click(this, function(e) {
@@ -674,6 +675,7 @@ Render.prototype = {
     displayOrNot(prefix+'.minerva-only-3d', HS.design.is3d);
     // Enable edit UI if in edit mode
     displayOrNot(prefix+'.minerva-editControls', edit);
+    if (edit || drawing || HS.totalCount < 2) this.pauseAutoplay?.();
     // Enable standard UI if not in edit mode
     displayOrNot(prefix+'.minerva-waypointControls', !edit && HS.totalCount > 1);
     displayOrNot(prefix+'.minerva-waypointCount', !edit && HS.totalCount > 1);

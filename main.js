@@ -2870,6 +2870,16 @@ const exhibitHTML = `
                             <i class="fas fa-arrow-right" style="font-size: 25px;"></i>
                         </div>
                     </div>
+                    <div class="minerva-waypointControls minerva-playback row mx-0 d-none align-items-center justify-content-between mb-2"
+                         role="group" aria-label="Waypoint playback">
+                        <button type="button" class="btn btn-sm btn-outline-light">Autoplay</button>
+                        <label class="mb-0 small">
+                            <input type="number" min="1" max="600" step="1" value="5"
+                                   aria-label="Seconds per waypoint" style="width: 4.5em;">
+                            seconds
+                        </label>
+                        <label class="mb-0 small"><input type="checkbox"> Loop</label>
+                    </div>
                     <div class="row">
                         <div class="minerva-waypointName col-10 h6 mt-0 mb-3">
                         </div>
